@@ -1,0 +1,154 @@
+<!doctype html>
+<!--
+  Thumbnail render harness.
+
+  Served by the Vite dev server at /scripts/thumbs.html. Renders every model in
+  src/glb-manifest.json at 1024x1024 from four candidate azimuths, scores each
+  view for visible detail, and keeps the winning JPEG + azimuth on
+  `window.__thumbs`. Driven headlessly (Playwright) when refreshing cover art —
+  see README "Assets live in R2".
+
+  The framing math mirrors src/lib/frame.ts and the scoring mirrors the detail
+  heuristic the in-app preview forge used before thumbnails moved to R2. If you
+  change one, change the other.
+-->
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>thumb harness</title>
+  <style>body { margin: 0; background: #131316; color: #ccc; font: 12px monospace; padding: 8px }</style>
+  <script type="importmap">
+    { "imports": {
+      "three": "/node_modules/three/build/three.module.js",
+      "three/addons/": "/node_modules/three/examples/jsm/"
+    } }
+  </script>
+</head>
+<body>
+  <div id="log">booting…</div>
+  <script type="module">
+    import * as THREE from 'three'
+    import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
+
+    const SIZE = 1024
+    const FOV = 40
+    const FIT_PADDING = 1.25
+    const AZIMUTHS = [Math.PI / 4, (3 * Math.PI) / 4, (5 * Math.PI) / 4, (7 * Math.PI) / 4]
+    const ELEVATION = 0.55
+
+    const log = (m) => { document.getElementById('log').textContent = m }
+
+    const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true })
+    renderer.setSize(SIZE, SIZE)
+    renderer.shadowMap.enabled = true
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap
+    document.body.appendChild(renderer.domElement)
+
+    const camera = new THREE.PerspectiveCamera(FOV, 1, 0.01, 1000)
+
+    // --- scoring: local contrast ranks "the side with stuff on it" ---
+    const probe = document.createElement('canvas')
+    const P = 96
+    probe.width = probe.height = P
+    function scoreView(source) {
+      const ctx = probe.getContext('2d', { willReadFrequently: true })
+      ctx.drawImage(source, 0, 0, P, P)
+      const { data } = ctx.getImageData(0, 0, P, P)
+      const luma = new Float32Array(P * P)
+      for (let i = 0; i < luma.length; i++) {
+        const o = i * 4
+        luma[i] = 0.2126 * data[o] + 0.7152 * data[o + 1] + 0.0722 * data[o + 2]
+      }
+      const background = luma[0]
+      let covered = 0, gradient = 0
+      for (let y = 0; y < P; y++) for (let x = 0; x < P; x++) {
+        const i = y * P + x
+        if (Math.abs(luma[i] - background) > 6) covered++
+        if (x + 1 < P) gradient += Math.abs(luma[i] - luma[i + 1])
+        if (y + 1 < P) gradient += Math.abs(luma[i] - luma[i + P])
+      }
+      return (gradient / (P * P)) * (1 + (covered / (P * P)) * 0.25)
+    }
+
+    function cameraDirection(azimuth) {
+      return new THREE.Vector3(Math.sin(azimuth) * Math.SQRT2, ELEVATION, Math.cos(azimuth) * Math.SQRT2)
+    }
+
+    function computeFit(object) {
+      const box = new THREE.Box3().setFromObject(object)
+      const center = box.getCenter(new THREE.Vector3())
+      const sphere = box.getBoundingSphere(new THREE.Sphere())
+      const radius = Math.max(sphere.radius, 0.001)
+      const vFov = THREE.MathUtils.degToRad(FOV)
+      const distance = (radius / Math.sin(vFov / 2)) * FIT_PADDING
+      return { distance, offset: center.clone().multiplyScalar(-1) }
+    }
+
+    function buildScene() {
+      const scene = new THREE.Scene()
+      scene.background = new THREE.Color('#131316')
+      scene.add(new THREE.HemisphereLight('#ffffff', '#101012', 0.5))
+      // Key + fill live in a rig that rotates with the camera, so every candidate
+      // angle is lit identically and the score measures detail, not lighting.
+      const rig = new THREE.Group()
+      const key = new THREE.DirectionalLight('#ffffff', 2.4)
+      key.position.set(4, 6, 4)
+      const fill = new THREE.DirectionalLight('#ffffff', 0.7)
+      fill.position.set(-5, 2, -3)
+      rig.add(key, fill)
+      scene.add(rig)
+      return { scene, rig }
+    }
+
+    async function renderModel(loader, id) {
+      const gltf = await loader.loadAsync(`/src/assets/glb/${id}.glb`)
+      const { scene, rig } = buildScene()
+      const fit = computeFit(gltf.scene)
+      gltf.scene.position.copy(fit.offset)
+      scene.add(gltf.scene)
+
+      const shoot = (azimuth) => {
+        camera.position.copy(cameraDirection(azimuth).setLength(fit.distance))
+        camera.lookAt(0, 0, 0)
+        rig.rotation.y = azimuth - AZIMUTHS[0]
+        renderer.render(scene, camera)
+      }
+
+      let best = 0
+      const scores = AZIMUTHS.map((az) => { shoot(az); return scoreView(renderer.domElement) })
+      for (let i = 1; i < scores.length; i++) if (scores[i] > scores[best]) best = i
+
+      shoot(AZIMUTHS[best])
+      const dataUrl = renderer.domElement.toDataURL('image/jpeg', 0.85)
+
+      // Free GPU memory before the next model.
+      gltf.scene.traverse((o) => {
+        o.geometry?.dispose()
+        const mats = Array.isArray(o.material) ? o.material : o.material ? [o.material] : []
+        for (const m of mats) {
+          for (const v of Object.values(m)) if (v?.isTexture) v.dispose()
+          m.dispose()
+        }
+      })
+      return { azimuth: AZIMUTHS[best], dataUrl }
+    }
+
+    window.__thumbs = {}
+    window.__done = false
+    window.__errors = []
+
+    const manifest = await (await fetch('/src/glb-manifest.json')).json()
+    const loader = new GLTFLoader()
+    for (const [i, entry] of manifest.entries()) {
+      log(`rendering ${i + 1}/${manifest.length}: ${entry.id}`)
+      try {
+        window.__thumbs[entry.id] = await renderModel(loader, entry.id)
+      } catch (error) {
+        window.__errors.push(`${entry.id}: ${error.message}`)
+      }
+    }
+    window.__done = true
+    log(`done: ${Object.keys(window.__thumbs).length} thumbs, ${window.__errors.length} errors`)
+  </script>
+</body>
+</html>

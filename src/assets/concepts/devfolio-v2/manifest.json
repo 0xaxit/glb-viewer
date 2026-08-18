@@ -1,0 +1,567 @@
+{
+  "project": "devfolio-v2",
+  "source": "source.jpg",
+  "scale": {
+    "reference": "building height to parapet",
+    "meters": 4.96
+  },
+  "space": "Z up, ground at Z=0, footprint centered on origin; balconies face -Y (front), facade tower on +X side",
+  "parts": [
+    {
+      "id": "base-slab",
+      "route": "architecture",
+      "description": "rectangular concrete plinth the whole building sits on, thin, light-grey rough concrete",
+      "count": 1,
+      "dimensions_m": {
+        "x": 3.0,
+        "y": 2.6,
+        "z": 0.08
+      },
+      "anchor": "bottom-center",
+      "placement": [
+        {
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "rotation_z_deg": 0
+        }
+      ],
+      "needs_image": false,
+      "status": "placed"
+    },
+    {
+      "id": "floor-slab",
+      "route": "architecture",
+      "description": "concrete balcony slab with gently curved front edge, rough stone-textured fascia, light grey",
+      "count": 4,
+      "dimensions_m": {
+        "x": 2.0,
+        "y": 1.7,
+        "z": 0.22
+      },
+      "anchor": "bottom-center",
+      "placement": [
+        {
+          "position": [
+            -0.2,
+            -0.2,
+            0.08
+          ],
+          "rotation_z_deg": 0
+        },
+        {
+          "position": [
+            -0.2,
+            -0.2,
+            1.05
+          ],
+          "rotation_z_deg": 0
+        },
+        {
+          "position": [
+            -0.2,
+            -0.2,
+            2.02
+          ],
+          "rotation_z_deg": 0
+        },
+        {
+          "position": [
+            -0.2,
+            -0.2,
+            2.99
+          ],
+          "rotation_z_deg": 0
+        }
+      ],
+      "needs_image": false,
+      "status": "placed"
+    },
+    {
+      "id": "railing",
+      "route": "architecture",
+      "description": "thin black metal balcony railing following the curved slab edge: vertical square bars ~8cm apart, two horizontal rails, matte black",
+      "count": 3,
+      "dimensions_m": {
+        "x": 2.0,
+        "y": 1.7,
+        "z": 0.4
+      },
+      "anchor": "bottom-center",
+      "placement": [
+        {
+          "position": [
+            -0.2,
+            -0.2,
+            1.27
+          ],
+          "rotation_z_deg": 0
+        },
+        {
+          "position": [
+            -0.2,
+            -0.2,
+            2.24
+          ],
+          "rotation_z_deg": 0
+        },
+        {
+          "position": [
+            -0.2,
+            -0.2,
+            3.21
+          ],
+          "rotation_z_deg": 0
+        }
+      ],
+      "needs_image": false,
+      "status": "placed"
+    },
+    {
+      "id": "roof-fence",
+      "route": "architecture",
+      "description": "taller black chain-mesh fence with square-bar frame around the rooftop terrace edge",
+      "count": 1,
+      "dimensions_m": {
+        "x": 2.0,
+        "y": 1.7,
+        "z": 0.55
+      },
+      "anchor": "bottom-center",
+      "placement": [
+        {
+          "position": [
+            -0.2,
+            -0.2,
+            3.75
+          ],
+          "rotation_z_deg": 0
+        }
+      ],
+      "needs_image": false,
+      "status": "placed"
+    },
+    {
+      "id": "facade-tower",
+      "route": "architecture",
+      "description": "full-height flat mustard-yellow monolith panel on the right side of the building, sharp edges, subtle plaster texture, with a vertical white LED light strip inset near its front-left corner running nearly full height",
+      "count": 1,
+      "dimensions_m": {
+        "x": 0.75,
+        "y": 2.0,
+        "z": 4.0
+      },
+      "anchor": "bottom-center",
+      "placement": [
+        {
+          "position": [
+            0.85,
+            0.1,
+            0.08
+          ],
+          "rotation_z_deg": 0
+        }
+      ],
+      "needs_image": false,
+      "status": "placed",
+      "material": {
+        "name": "plaster_yellow",
+        "base_color_linear": [
+          1.0,
+          0.655,
+          0.215
+        ],
+        "roughness": 0.78
+      },
+      "note": "Yellow tuned against the GLB Studio viewer, not against a Blender render - the viewer is where it is judged and it uses r3f's default ACESFilmic tone mapping, which desaturates. Measured by masking facade pixels off the live canvas and averaging the top luminance quartile (the lit face) so shaded sides do not drag the mean. Source lit face reads (216,186,123) = hsv(41,43,85); the viewer now renders (205,181,123) = hsv(42,40,80). Hue and blue match exactly; the residual 5% value / 3% saturation cannot be closed from the model because baseColorFactor red is already at the 1.0 ceiling - it is a viewer tone-mapping limit. Blender preview uses Standard at exposure -0.8, which does not affect the export."
+    },
+    {
+      "id": "palm-cluster",
+      "route": "organic",
+      "description": "dense cluster of areca palms: multiple thin curved trunks, feathery arched fronds with thin short leaflets, rich varied greens",
+      "count": 60,
+      "dimensions_m": {
+        "x": 1.43,
+        "y": 2.05,
+        "z": 1.07
+      },
+      "anchor": "bottom-center",
+      "placement": [
+        {
+          "position": [
+            -0.2,
+            -0.1,
+            0.3
+          ],
+          "rotation_z_deg": 0
+        },
+        {
+          "position": [
+            -0.2,
+            -0.1,
+            1.27
+          ],
+          "rotation_z_deg": 15
+        },
+        {
+          "position": [
+            -0.2,
+            -0.1,
+            2.24
+          ],
+          "rotation_z_deg": -10
+        },
+        {
+          "position": [
+            -0.2,
+            -0.1,
+            3.21
+          ],
+          "rotation_z_deg": 25
+        }
+      ],
+      "needs_image": true,
+      "status": "placed",
+      "image_job_id": "8921b4af-df37-4b98-bf15-e484ed95483c",
+      "mesh": "parts/palm-cluster/mesh.glb",
+      "job_id": "5e308787-c8b9-4b20-9c59-09723f5e6e02",
+      "model": "tripo_h3_1_image_to_3d (standard geometry/texture; the detailed/detailed job failed)",
+      "note": "830k-vert raw mesh decimated to 3% (44k tris) with no visible silhouette loss, then linked-duplicated. 6 y-stations x 2 rows x 3 upper levels (the ground bay is ferns): back row scale 2.05 (fills the 0.80 m bay and presses the slab above), front row 1.20 (spills over the railing without burying it). Seated on the soil by offsetting the mesh local z-min, not the origin. Clusters taper near both ends (0.55 at the signage-face corner, 0.62 at the far wrap) so fronds do not bleed onto the -Y signage face. Containment rule for every plant instance: rooted at inner_face(y)+offset so the crown grows out of soil rather than out of the wall, and x-scale squashed (y/z left full) until ax*sx*|cos t| + ay*s*|sin t| <= (BX0-0.02) - cx, so no frond crosses the facade plane at x=-1.15 or lands on the roof deck. Yaw jitter kept to +/-0.14 rad so the long axis stays along the run. Spill outward past the planter face is left unconstrained - that is the overhang the source shows. Verified by a world-space bbox sweep: plant x range [-2.094, -1.170]."
+    },
+    {
+      "id": "fern-fill",
+      "route": "organic",
+      "description": "low spreading ferns with drooping serrated fronds spilling over a planter edge, darker green",
+      "count": 52,
+      "dimensions_m": {
+        "x": 0.96,
+        "y": 1.0,
+        "z": 0.51
+      },
+      "anchor": "bottom-center",
+      "placement": [
+        {
+          "position": [
+            -0.2,
+            -0.75,
+            0.3
+          ],
+          "rotation_z_deg": 0
+        },
+        {
+          "position": [
+            -0.2,
+            -0.75,
+            1.27
+          ],
+          "rotation_z_deg": 0
+        },
+        {
+          "position": [
+            -0.2,
+            -0.75,
+            2.24
+          ],
+          "rotation_z_deg": 0
+        },
+        {
+          "position": [
+            -0.2,
+            -0.75,
+            3.21
+          ],
+          "rotation_z_deg": 0
+        }
+      ],
+      "needs_image": true,
+      "status": "placed",
+      "image_job_id": "8e54ead6-63f1-4da9-8501-757e7caec04f",
+      "mesh": "parts/fern-fill/mesh.glb",
+      "job_id": "323671b6-7006-4852-8fa4-b700dccd55b1",
+      "model": "tripo_h3_1_image_to_3d (standard/standard)",
+      "note": "Decimated 3% (43k tris). Three uses: the whole ground bay (scale ~1.75 back / 1.30 front, since the source reads the bottom level as ferns not palms); a front row on every level rooted just behind the planter wall inner face (scale 0.80) whose own spread carries fronds over the fascia; and one small cluster per level at y=-1.52 filling the corner by the signage face. Drape positions within 0.55 m of a sign centre are skipped - at full size they buried the fold/Devfolio panels. Density raised to 10 y-stations per level to kill the yellow show-through; a boolean clip at y=-1.90 was tried to let planting run to the corner and abandoned (FLOAT solver shreds non-manifold foliage, EXACT blows the mesh up), so the corner is handled by tapering scale to 0.32 over the last 0.4 m instead. Containment rule for every plant instance: rooted at inner_face(y)+offset so the crown grows out of soil rather than out of the wall, and x-scale squashed (y/z left full) until ax*sx*|cos t| + ay*s*|sin t| <= (BX0-0.02) - cx, so no frond crosses the facade plane at x=-1.15 or lands on the roof deck. Yaw jitter kept to +/-0.14 rad so the long axis stays along the run. Spill outward past the planter face is left unconstrained - that is the overhang the source shows. Verified by a world-space bbox sweep: plant x range [-2.094, -1.170]."
+    },
+    {
+      "id": "water-tank",
+      "route": "prop",
+      "description": "orange Kaveri-style rooftop water tank: domed fluted top cap, stacked horizontal ribs, yellow label band, Kaveri branding",
+      "count": 1,
+      "dimensions_m": {
+        "x": 0.73,
+        "y": 0.73,
+        "z": 0.95
+      },
+      "anchor": "bottom-center",
+      "placement": [
+        {
+          "position": [
+            0.52,
+            -1.15,
+            4.8
+          ],
+          "rotation_z_deg": 120
+        }
+      ],
+      "needs_image": true,
+      "status": "placed",
+      "image_job_id": "7ad5cd91-a03e-45db-b99a-e2ef380b55aa",
+      "mesh": "parts/water-tank/mesh.glb",
+      "job_id": "aa0ad38f-78f4-43db-9a88-61384c042fb3",
+      "model": "tripo_h3_1_image_to_3d (standard/standard; both detailed-quality jobs failed)",
+      "note": "Decimated to 8% (115k tris). Seated on the roof deck at z=4.80, rotated 120 deg so the Kaveri wordmark faces the hero camera. Generated before the build-in-Blender-first policy was adopted; a future rebuild should lathe this procedurally."
+    },
+    {
+      "id": "ac-units",
+      "route": "prop",
+      "description": "cluster of four boxy grey rooftop AC condenser units with circular fan grilles, slightly weathered concrete-grey metal",
+      "count": 2,
+      "dimensions_m": {
+        "x": 1.11,
+        "y": 0.52,
+        "z": 0.27
+      },
+      "anchor": "bottom-center",
+      "placement": [
+        {
+          "position": [
+            -0.3,
+            0.34,
+            5.14
+          ],
+          "rotation_z_deg": -4
+        },
+        {
+          "position": [
+            0.02,
+            -0.26,
+            5.14
+          ],
+          "rotation_z_deg": -4
+        }
+      ],
+      "needs_image": true,
+      "status": "placed",
+      "image_job_id": "3443496b-0f69-454f-83c9-194d6f415a19",
+      "built": "procedural bpy - no credits spent",
+      "note": "Two staggered top-discharge condensers, each 1.11 x 0.52 x 0.27 m with two flush dark fan discs, on a 0.34 m concrete plinth with a small pipe manifold. The plinth is what lifts their tops to 5.41 - just clear of the mesh screen at 5.25 - which is how the source shows them. Source reads near-white, not grey; raised fan guard rings were wrong and were replaced with flush discs."
+    },
+    {
+      "id": "sign-fold",
+      "route": "signage",
+      "description": "black rectangular panel, white lowercase 'fold' wordmark with its circular logo mark on the left: a white circle containing a stylized black droplet/comma shape",
+      "count": 1,
+      "dimensions_m": {
+        "x": 0.694,
+        "z": 0.31
+      },
+      "anchor": "back-center",
+      "placement": [
+        {
+          "position": [
+            0.25,
+            -1.05,
+            3.28
+          ],
+          "rotation_z_deg": 0
+        }
+      ],
+      "needs_image": true,
+      "status": "placed",
+      "placement_u": {
+        "u": 0.719,
+        "level": 3
+      }
+    },
+    {
+      "id": "sign-kannada",
+      "route": "signage",
+      "description": "black rectangular panel with white Kannada script 'ಫೋಲ್' large, and smaller 'ಡಿ' glyph below-left",
+      "count": 1,
+      "dimensions_m": {
+        "x": 0.694,
+        "z": 0.31
+      },
+      "anchor": "back-center",
+      "placement": [
+        {
+          "position": [
+            -0.35,
+            -1.05,
+            3.28
+          ],
+          "rotation_z_deg": 0
+        }
+      ],
+      "needs_image": true,
+      "status": "placed",
+      "placement_u": {
+        "u": 0.512,
+        "level": 3
+      }
+    },
+    {
+      "id": "sign-devfolio",
+      "route": "signage",
+      "description": "black rectangular panel: Devfolio logo — rounded-square blue-gradient 'D' mark followed by white 'Devfolio' wordmark in a geometric sans",
+      "count": 1,
+      "dimensions_m": {
+        "x": 1.1,
+        "z": 0.279
+      },
+      "anchor": "back-center",
+      "placement": [
+        {
+          "position": [
+            -0.05,
+            -1.05,
+            2.35
+          ],
+          "rotation_z_deg": 0
+        }
+      ],
+      "needs_image": true,
+      "status": "placed",
+      "placement_u": {
+        "u": 0.713,
+        "level": 2
+      },
+      "texture": "parts/sign-devfolio/texture-tight-dodger.png",
+      "note": "cropped to the logo bbox + ~30px margin (aspect 3.945); D mark remapped to dodgerblue rgb(30,144,255). Material is unlit-emissive: base colour near-black so scene light cannot wash the artwork, emission = texture masked by a luminance ramp (0.10-0.30) at strength 1.35, so the plate stays matte and the D reads as neon."
+    },
+    {
+      "id": "sign-2586",
+      "route": "signage",
+      "description": "official 2586 Labs plate mark: black rounded-corner plate, stacked white 25/86 (extended-baseline 2, angled 6), transparent-background texture",
+      "count": 1,
+      "dimensions_m": {
+        "x": 0.95,
+        "z": 1.31
+      },
+      "anchor": "back-center",
+      "placement": [
+        {
+          "position": [
+            0.0,
+            -1.868,
+            3.8
+          ],
+          "rotation_z_deg": 0
+        }
+      ],
+      "needs_image": true,
+      "status": "placed"
+    },
+    {
+      "id": "sign-2586-labs",
+      "route": "signage",
+      "description": "small vertical black strip reading '2586 Labs' in white with a tiny logo mark, text running vertically",
+      "count": 1,
+      "dimensions_m": {
+        "x": 0.08,
+        "z": 0.5
+      },
+      "anchor": "back-center",
+      "placement": [
+        {
+          "position": [
+            0.47,
+            -1.0,
+            2.9
+          ],
+          "rotation_z_deg": 0
+        }
+      ],
+      "needs_image": true,
+      "status": "skipped",
+      "texture": "parts/sign-2586-labs/texture.png",
+      "note": "Built and placed (0.12 x 1.19 m plate on the -Y face at x=-0.965, beside the LED strip, text reading bottom-to-top with the 2586 mark at the foot), then removed at the user's request. Texture is kept if it is ever wanted back."
+    },
+    {
+      "id": "decal-wrench",
+      "route": "signage",
+      "description": "flat black graphic on the yellow facade: a large stylized wrench/spanner drawn from the words 'NEVER STOP BUILDING' forming its outline, diagonal composition, single color black on transparent",
+      "count": 1,
+      "dimensions_m": {
+        "x": 1.85,
+        "z": 0.99
+      },
+      "anchor": "back-center",
+      "placement": [
+        {
+          "position": [
+            0.0,
+            -1.868,
+            2.25
+          ],
+          "rotation_z_deg": 0
+        }
+      ],
+      "needs_image": true,
+      "status": "placed"
+    }
+  ],
+  "measurement": {
+    "method": "pixel-ratio against source.jpg (1024x1024); signage-face decals located by connected-component bbox inside the face, balcony signs by grid overlay on a crop",
+    "built_geometry_m": {
+      "balcony_face_x": 3.72,
+      "signage_face_x": 2.3,
+      "height_to_roof": 4.8,
+      "height_to_parapet": 4.96,
+      "floor_pitch": 1.25,
+      "planter_assembly": 0.45,
+      "clear_planting_bay": 0.8,
+      "railing_height": 0.2,
+      "mesh_screen_height": 0.8
+    },
+    "source_landmarks_px": {
+      "led_strip_x": 684,
+      "signage_face_x": [
+        692,
+        818
+      ],
+      "face_top_y": 193,
+      "face_bottom_y": 826,
+      "plate_bbox": [
+        743,
+        791,
+        260,
+        406
+      ],
+      "wrench_bbox": [
+        714,
+        802,
+        448,
+        632
+      ],
+      "top_balcony_run_x": [
+        205,
+        635
+      ],
+      "kannada_bbox": [
+        332,
+        448,
+        297,
+        348
+      ],
+      "fold_bbox": [
+        455,
+        573,
+        297,
+        348
+      ],
+      "devfolio_bbox": [
+        452,
+        580,
+        508,
+        552
+      ],
+      "mid_balcony_run_x": [
+        195,
+        645
+      ]
+    },
+    "notes": "Supersedes the earlier 4.00 m reference: the user asked for a taller, wider mass. Balconies cantilever off the long (-X) face and wrap 1.2 m around the far corner; the signage face is -Y. Balcony sign positions are stored as u along the visible balcony run (0 = far end, 1 = corner end) and mapped to arc length between the near and far corner arcs."
+  }
+}

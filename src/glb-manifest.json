@@ -1,0 +1,47 @@
+[
+  {
+    "id": "building-blocks/ac-units",
+    "bytes": 82332,
+    "azimuth": 2.3562
+  },
+  {
+    "id": "building-blocks/fern",
+    "bytes": 1978800,
+    "azimuth": 3.927
+  },
+  {
+    "id": "building-blocks/palm",
+    "bytes": 2184716,
+    "azimuth": 2.3562
+  },
+  {
+    "id": "building-blocks/water-tank",
+    "bytes": 3808740,
+    "azimuth": 2.3562
+  },
+  {
+    "id": "devfolio/devfolio-base-building-blender",
+    "bytes": 9716104,
+    "azimuth": 5.4978
+  },
+  {
+    "id": "devfolio/devfolio-building",
+    "bytes": 2816468,
+    "azimuth": 0.7854
+  },
+  {
+    "id": "devfolio/devfolio-building-blender",
+    "bytes": 1498080,
+    "azimuth": 5.4978
+  },
+  {
+    "id": "devfolio/devfolio-building-tripo",
+    "bytes": 43251096,
+    "azimuth": 2.3562
+  },
+  {
+    "id": "devfolio/devfolio-building-tripo-fixed",
+    "bytes": 44078912,
+    "azimuth": 2.3562
+  }
+]
